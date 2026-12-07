@@ -1,0 +1,231 @@
+{
+ "Q1": {
+  "question": "In Bill Gargano's keynote, what specific numbers did he cite about a large pharma company's own LLM (spend, reported confidence, and validation-team impact)? Quote the passage.",
+  "category": "verbatim detail",
+  "baseline": {
+   "answer": "I don't know. I have no reliable information about a keynote by Bill Gargano, and I can't recall any specific figures about a large pharma company's internal LLM — its spend, confidence percentages, or validation-team impact. I also can't quote the passage verbatim, and I won't guess at numbers, since inventing them would be misleading.\n\nIf you can share the transcript, slides, or a link, I'd be glad to help you locate, summarize, or analyze the relevant passage. Alternatively, checking the conference's official recordings or the speaker's published materials would be the most dependable way to get an accurate quote.",
+   "usage": {
+    "prompt": 81,
+    "completion": 302,
+    "calls": 1
+   },
+   "tool_use": {},
+   "seconds": 5.0
+  },
+  "grep": {
+   "answer": "**Source:** `2026-09-15-0822-bill-morgano-ai-continuous-validation-life-sciences.md` (Bill Gargano, RCM, keynote), line 130, timestamp [32:00]. Numbers: **$3.8 billion** spent on its own LLM, **~60% confidence** in its results, and **60% of the validation team laid off**.\n\nQuoted passage (transcription errors preserved):\n\n> \"This is not theoretical. This is real. These are real numbers. Today, there are about eighty percent of large farms, top one hundred, that use some form of AI in their validation process. The two largest pharma's actually built their own. The largest one spent 3.8 billion dollars just on their LLN alone. 3.8 billion. And they will only tell you that they're about 60% confident of its results. They, the same company has also laid off sixty percent of their validation team. That's real. That is a real number, written down and it's fact is published.\"\n\n(He goes on to a separate client figure: ~$2.4M saved per site across ~27 sites, unrelated to the pharma example.)",
+   "usage": {
+    "prompt": 23417,
+    "completion": 740,
+    "calls": 6
+   },
+   "tool_use": {
+    "rg": 7,
+    "cat": 1
+   },
+   "seconds": 18.8
+  },
+  "graph": {
+   "answer": "**Ledger: BELIEVED** (source: talk-2026-09-15-0822-bill-morgano-ai-continuous-validation-life-sciences)\n\n- **Spend** — **a-0015** (cites-stat, strength 1.0, no disputes): \"the largest pharma spent 3.8 billion dollars on its own LLM, reports about 60 percent confidence in its results\"\n- **Reported confidence** — ~60%, in the same a-0015 passage.\n- **Validation-team impact** — **a-0016** (cites-stat, strength 1.0, no disputes): \"laid off 60 percent of its validation team\"\n\nCaveat: a-0015's quote is truncated in the ledger after \"confidence in its results,\" so I cannot confirm from the stored excerpt whether the layoff sentence is verbatim-adjacent; it is a separate assertion (a-0016) from the same transcript.\n\nNote: a related draft, **d-0001** (\"Gargano works-at RCM\"), is PENDING DRAFT and not load-bearing for these stats. No conflicts exist on a-0015/a-0016.",
+   "usage": {
+    "prompt": 31434,
+    "completion": 1934,
+    "calls": 7
+   },
+   "tool_use": {
+    "kg_entity": 2,
+    "kg_retrieve": 2,
+    "kg_query": 6,
+    "kg_review": 1
+   },
+   "seconds": 47.0
+  },
+  "hybrid": {
+   "answer": "In Gargano's keynote (`2026-09-15-0822-bill-morgano-ai-continuous-validation-life-sciences.md`), the passage is:\n\n> \"The two largest pharma's actually built their own. The largest one spent 3.8 billion dollars just on their LLN alone. 3.8 billion. And they will only tell you that they're about 60% confident of its results. They, the same company has also laid off sixty percent of their validation team. That's real. That is a real number, written down and it's fact is published.\"\n\nThe three figures:\n- **Spend:** $3.8B on its own LLM — **BELIEVED** (a-0015, `cites-stat` → `3-8b-internal-llm-spend`, strength 1.0, no disputes)\n- **Confidence:** ~60% confident of its results — also within a-0015\n- **Validation-team impact:** laid off 60% of its validation team — **BELIEVED** (a-0016, `cites-stat` → `60-validation-team-layoff`, strength 1.0)\n\nNote the transcript says \"LLN\" and \"farms,\" transcription errors for \"LLM\" and \"pharma\"; he frames it as a published fact, not a hypothetical.",
+   "usage": {
+    "prompt": 13819,
+    "completion": 716,
+    "calls": 5
+   },
+   "tool_use": {
+    "rg": 2,
+    "kg_entity": 1,
+    "kg_query": 2
+   },
+   "seconds": 17.0
+  }
+ },
+ "Q2": {
+  "question": "The theme of human oversight of AI recurs across many talks at this conference. Which speakers addressed it, and what distinct position did each take? Name at least four speakers with their affiliations.",
+  "category": "cross-transcript synthesis",
+  "baseline": {
+   "answer": "I don't have any information about a specific conference or its talks—you haven't mentioned which conference you're referring to, and I don't have access to its program, recordings, or speaker list.\n\nI also can't reliably reconstruct a speaker lineup from general knowledge without knowing the event, and I don't want to invent names, affiliations, or positions—that would be misleading.\n\nTo help, could you tell me:\n- The name and year of the conference\n- Any speakers or talks you already know were part of it\n\nIf you share the program or a list of talks, I can summarize the distinct positions on human oversight and organize them by speaker and affiliation. Alternatively, if you're interested in general perspectives on human oversight of AI (e.g., meaningful human control, human-in-the-loop vs. human-on-the-loop, automation bias critiques), I can outline those positions and the researchers or organizations commonly associated with them—but I'd be clear that this is a general overview, not a summary of a specific conference.",
+   "usage": {
+    "prompt": 79,
+    "completion": 337,
+    "calls": 1
+   },
+   "tool_use": {},
+   "seconds": 6.3
+  },
+  "grep": {
+   "answer": "Multiple speakers, with genuinely distinct positions:\n\n- **Ben O'Brien (Phanero)** — Calls \"utilising human oversight during operational execution\" camouflage for rubber-stamping that feeds automation bias; mandates explicit QA review and e-signature as a hard stop before execution (`2026-09-15-1611-ben-obrien-intended-use-statements-gxp-ai-lecture.md`).\n- **Bharanitharan Rajendran (Validfor)** — Inverts the premise: human error is the real citation engine, so reframe HITL as human-centric design with approval by a named accountable human; \"AI acts, humans decide, the system remembers everything\" (`2026-09-15-1024-gorani-ai-governance-human-risk-gxp.md`).\n- **Carolyn Troiano (Risk Cortex)** — Proposes \"Expert in the Loop,\" a trained professional who challenges, approves, and stays accountable to inspectors, every accept/reject audit-trailed (`2026-09-16-1331-trust-by-design-gxp-ai-lecture.md`).\n- **Gaurav Walia (PQE Group)** — Warns oversight degrades: brain-imaging shows declining critical thinking with AI use, and of five signers two aren't paying attention (`2026-09-15-0909-jory-gonzalez-gxp-ai-panel-poc-hell-roi.md`).\n- **Anant Agrawal (CIMCON Software)** — 95% accuracy still means 100% human review; ROI is time to find the critical 5% of errors (same panel file).\n- **Abhishek Bachchan (Gilead)** — Treats human-in-the-loop as one of six measurable acceptance-test buckets (`2026-09-15-1426-abhishek-ai-acceptance-criteria-gxp-lecture.md`).",
+   "usage": {
+    "prompt": 142480,
+    "completion": 3383,
+    "calls": 13
+   },
+   "tool_use": {
+    "rg": 11,
+    "cat": 9
+   },
+   "seconds": 66.7
+  },
+  "graph": {
+   "answer": "Ledger holds the theme across many talks. Distinct positions:\n\n- **Stephen Ferrell (Valkit.ai, a-0205)** — lack of human oversight/accountability is the common thread in AI failures; oversight stays critical 5–7 years (a-0208, a-0209). BELIEVED.\n- **Abhishek Bachchan (Gilead, a-0136)** — \"AI will not get sued, the human will,\" so the human stays in the loop (a-0122); HITL is one of six acceptance-test buckets (a-0111). BELIEVED.\n- **Robert Wherry (QACV Consulting — PENDING DRAFT d-0042)** — HITL verification, \"Never Trust! Always Verify!!\" (a-0268, a-0269). BELIEVED.\n- **Vivekram Apparsundaram (Zifo Technologies, a-0222)** — checkpoints/explainability speed reporting but must not replace human QA oversight (a-0236). BELIEVED.\n- **Carolyn Troiano (Risk Cortex, a-0308)** — \"Expert in the Loop\" restores critical thinking; AI can't be accountable, humans must defend decisions (a-0312, a-0315). BELIEVED.\n- **Aarti Arora (RxT, a-0348)** — skeptical: \"human-in-the-loop\" labels rarely match access-control roles (a-0362). BELIEVED.\n- **Ben O'Brien** — oversight is camouflage for rubber-stamping (a-0164). BELIEVED; affiliation LEDGER SILENT.\n- **Tim Roy Kirkelie** — fears blind approval of AI output (a-0024); Genari AI is PENDING DRAFT d-0004.",
+   "usage": {
+    "prompt": 93095,
+    "completion": 5120,
+    "calls": 12
+   },
+   "tool_use": {
+    "kg_retrieve": 2,
+    "kg_review": 1,
+    "kg_query": 17,
+    "kg_entity": 1
+   },
+   "seconds": 86.6
+  },
+  "hybrid": {
+   "answer": "**Human oversight — distinct positions (all BELIEVED unless noted):**\n\n- **Robert Wherry**, VP AI Compliance, QACV Consulting — oversight is a *procedural control*: documented HITL verification under \"Never Trust! Always Verify!!,\" integrated into the QMS (a-0268; `2026-09-16-1107-...framework-lecture.md`).\n- **Ben O'Brien**, Phanero (works-at PENDING DRAFT d-0025) — *skeptical*: \"human oversight\" wording is camouflage for rubber-stamping and automation bias; mandate explicit QA review and e-signature as a hard stop, or keep outputs advisory (a-0162, a-0164; `2026-09-15-1611-...lecture.md`).\n- **Stephen Ferrell**, Valkit.ai — oversight is the recurring *failure mode* of AI incidents, and will stay critical for **5–7 years** (a-0208, a-0209).\n- **Abhishek Bachchan**, Associate Director IT Security/Risk/Quality, Gilead — *legal liability*: \"AI will not get sued, the human will\" (a-0122).\n- **Aarti Arora**, Principal, RxT — *audit*: \"human-in-the-loop\" labels rarely map to actual access-control roles (a-0362; a-0334).\n- **Anant Agrawal**, Head of Data/AI, CIMCON Software (PENDING DRAFT d-0006) — oversight as *measured cost*: ROI = time humans need to find the critical 5% of errors (a-0029).",
+   "usage": {
+    "prompt": 109380,
+    "completion": 3324,
+    "calls": 14
+   },
+   "tool_use": {
+    "kg_retrieve": 1,
+    "rg": 6,
+    "kg_query": 15,
+    "kg_entity": 2,
+    "cat": 1
+   },
+   "seconds": 65.8
+  }
+ },
+ "Q3": {
+  "question": "Which speaker argued that 'intended use' statements should be the corporate governance foundation for GxP AI, what is their affiliation, and what was the core of their argument?",
+  "category": "attribution under ambiguity",
+  "baseline": {
+   "answer": "I am very sorry, but I do not have the specific information regarding the speaker who argued for 'intended use' statements as the corporate governance foundation for GxP AI, nor do I have details about their affiliation or the core of their argument. I am not familiar with this particular presentation or the specific professional discourse surrounding this topic.\n\nI recommend that you try consulting other resources, such as the official event organizers where this discussion may have occurred, industry-specific publications, or professional networking groups focused on life sciences and AI governance. You might also want to search through conference proceedings or reach out to experts in the field who may have attended relevant sessions. Alternatively, you could try searching for this information again at a later time.",
+   "usage": {
+    "prompt": 77,
+    "completion": 707,
+    "calls": 1
+   },
+   "tool_use": {},
+   "seconds": 11.0
+  },
+  "grep": {
+   "answer": "**Speaker:** Ben O'Brien, Business Development Partner at **Phanero** — session \"'Intended Use' as the Corporate Governance Foundation for GxP AI\" (day one, 4:10–4:50), KENX AI in GxP East 2026.\n\n**Core argument:** The Intended Use Statement (IUS) is more than a traditional URS (a \"tick-box verification baseline\") — it is the *control lever* for risk tiering, validation depth, and inspection scope. His best-practice structure has four pillars: **Core Task** (the what, precise verbs instead of generic ones like define/categorize/classify), **Data Bounding Box** (the where, what data goes in/out), **Model Limitations** (what it is *not*, so an inspector can't infer unstated capabilities you never proved), and **Governance Boundaries** (the who, where the AI-to-human handoff occurs).\n\nPractically, **wording determines regulatory burden**: the same model is high-risk as \"categorizes and assigns severity to incoming deviations\" and low-risk as \"drafts preliminary deviation summaries for QA review.\" Bounded inputs and advisory outputs shrink the auditable surface; changing any pillar midstream triggers a governance domino effect invalidating risk classification, data lineage, metrics, and training-data relevance.\n\n**Source:** `2026-09-15-1611-ben-obrien-intended-use-statements-gxp-ai-lecture.md`",
+   "usage": {
+    "prompt": 5729,
+    "completion": 462,
+    "calls": 3
+   },
+   "tool_use": {
+    "rg": 2,
+    "cat": 1
+   },
+   "seconds": 9.6
+  },
+  "graph": {
+   "answer": "**Speaker:** Ben O'Brien (BELIEVED). **Affiliation:** Phanero — \"Ben O'Brien of Phanero delivered a 40-minute lecture\" (a-0154, BELIEVED); note the structured `works-at phanero` edge exists only as **PENDING DRAFT** (d-0025).\n\n**Core argument:**\n- The Intended Use Statement is **more than a traditional URS** (tick-box verification baseline); it is the **control lever for risk tiering, validation depth, and inspection scope** (a-0155, BELIEVED). Draft d-0025 frames it explicitly as \"the governance foundation of a GxP AI implementation\" — PENDING DRAFT.\n- Best-practice **four-pillar structure** drawn from FDA AI-SaMD draft guidance, EMA Reflection Paper, Draft Annex 22, and ISPE guides (a-0157, BELIEVED): **Core Task** — scope and decision boundaries (a-0158); **Data Bounding Box** — input/environment/physical limits enabling pre-validation gating (a-0159, a-0163); **Model Limitations** — explicit prohibitions to prevent inferred capability (a-0160); plus output class — advisory vs. autonomous, demanding confidence scoring and fallback logic (a-0162).\n- Changing a pillar midstream triggers a **governance domino effect** invalidating risk classification and lineage (a-0161).\n- AI model validation should be **separated from traditional CSV** (a-0168); \"model cards\" as documentation standard (a-0167); warns \"human oversight\" is often automation-bias camouflage (a-0164).",
+   "usage": {
+    "prompt": 35222,
+    "completion": 1493,
+    "calls": 9
+   },
+   "tool_use": {
+    "kg_retrieve": 1,
+    "kg_query": 12,
+    "kg_entity": 2,
+    "kg_review": 1
+   },
+   "seconds": 35.7
+  },
+  "hybrid": {
+   "answer": "**Speaker:** Ben O'Brien — Business Development Partner at **Phanero** (Transcript: `2026-09-15-1611-ben-obrien-intended-use-statements-gxp-ai-lecture.md`; BELIEVED, a-0154, spoke-at kenx-ai-in-gxp-east-2026). Session title: *\"'Intended Use' as the Corporate Governance Foundation for GxP AI.\"*\n\n**Core argument (BELIEVED, a-0155–a-0164):** The Intended Use Statement is not a traditional tick-box URS — it is the **master control lever** for risk tiering, validation depth, and inspection scope. His four-pillar structure:\n\n1. **Core Task** (what) — precise verbs, not vague ones (a-0158)\n2. **Data Bounding Box** (where) — bounded inputs enable pre-validation gating (a-0159, a-0163)\n3. **Model Limitations** (what it is *not*) — prevents inspectors inferring unproven capabilities (a-0160)\n4. **Governance Boundaries** (who) — the AI-to-human handoff\n\nChanging any pillar midstream triggers a **governance domino effect** invalidating risk classification, data lineage, metrics, and even training-data relevance (a-0161). Wording drives regulatory burden: advisory outputs shift effort to a trained human, while autonomous outputs demand confidence scoring, fallback logic, and failure-mode containment (a-0162). He also warns against \"human oversight\" as rubber-stamping that feeds automation bias (a-0164).",
+   "usage": {
+    "prompt": 14369,
+    "completion": 712,
+    "calls": 4
+   },
+   "tool_use": {
+    "rg": 2,
+    "kg_retrieve": 1,
+    "kg_entity": 1,
+    "kg_query": 2
+   },
+   "seconds": 18.9
+  }
+ },
+ "Q4": {
+  "question": "What do we currently believe about the FDA's current focus area for AI in GxP, how strong is that belief, what is its source, and is anything about it still unsettled or awaiting review?",
+  "category": "epistemic status",
+  "baseline": {
+   "answer": "**What we believe:** The FDA's most visible GxP-adjacent AI focus has been on pharmaceutical manufacturing (CMC) and, more broadly, AI used in drug development and regulatory submissions. Key milestones include a 2023 discussion paper on AI in drug manufacturing and a January 2025 draft guidance on AI in drug development (credibility assessment frameworks). The FDA has also signaled interest in a risk-based approach to AI adoption in regulated settings.\n\n**Strength of belief:** Moderately strong for these documents existing; weaker for describing them as \"the\" current focus, since priorities shift and I can't verify what's most recent.\n\n**Source:** FDA discussion papers, draft guidance documents, and CDER/CDRH public statements up to my knowledge cutoff.\n\n**Unsettled/awaiting review:**\n- The 2025 draft guidance is not final — public comments are being incorporated\n- It's a *draft*, so requirements may change substantially\n- Dedicated GxP-wide (not just manufacturing) AI guidance is still limited\n- Harmonization with EMA, ICH, and other regulators remains incomplete\n- Post-cutoff developments may have superseded this — I'd recommend checking FDA's official AI guidance page directly.",
+   "usage": {
+    "prompt": 83,
+    "completion": 418,
+    "calls": 1
+   },
+   "tool_use": {},
+   "seconds": 7.4
+  },
+  "grep": {
+   "answer": "(max rounds reached without a final answer)",
+   "usage": {
+    "prompt": 172083,
+    "completion": 4610,
+    "calls": 14
+   },
+   "tool_use": {
+    "rg": 25,
+    "cat": 3
+   },
+   "seconds": 86.9
+  },
+  "graph": {
+   "answer": "**FDA — AI in GxP focus**\n\n**BELIEVED (strength 1.0, 0 disputes each):**\n- **a-0260** — FDA `proposes` predetermined-change-control: \"the FDA's focus has shifted to dynamically changing AI, introducing the 'Predetermined Change Control' concept.\" Source: `talk-2026-09-16-1107-gxp-ai-ml-implementation-framework-lecture`.\n- **a-0261** — FDA `proposes` credibility-assessment-framework-guidance-january-2025. Same source.\n- **a-0010** — FDA `addresses` data-integrity: \"top priority; auditors look for trend analyses across deviations and failures.\" Source: `talk-2026-09-15-0822-bill-morgano-ai-continuous-validation-life-sciences`.\n\n**Reading:** the \"current focus\" is carried by two framings — data integrity as standing priority (a-0010) and the newer shift toward dynamically changing AI / PCC (a-0260, a-0261). No conflict is recorded between them, but the ledger does not unify them into a single focus statement.\n\n**PENDING DRAFT / awaiting review:**\n- **d-0017** — `fda-samd-guidance requires predetermined-change-control-plan` (PCCP governing updates, testing, documentation). Draft only; the operative PCCP requirements are not yet believed.\n- FDA regulatory scope and expectations still draft: **d-0019**, **d-0021** (audit-trails), **d-0030** (explainability), **d-0034** (human-in-the-loop), **d-0053**, **d-0054**, **d-0070**.",
+   "usage": {
+    "prompt": 12727,
+    "completion": 1912,
+    "calls": 5
+   },
+   "tool_use": {
+    "kg_entity": 1,
+    "kg_review": 1,
+    "kg_query": 4
+   },
+   "seconds": 29.6
+  },
+  "hybrid": {
+   "answer": "**What we believe (BELIEVED)**\n- **a-0260** — FDA *proposes* **predetermined-change-control** (its focus has shifted to dynamically changing AI). Strength **1.0**, 0 disputes, believed since 2026-12-06.\n- **a-0261** — FDA *proposes* the **credibility-assessment framework** (January 2025 guidance). Strength **1.0**, 0 disputes.\n- Both sourced from `Transcripts/2026-09-16-1107-gxp-ai-ml-implementation-framework-lecture.md` (Bob Wherry): *\"In recent years, the FDA's focus has shifted to dynamically changing AI, introducing the 'Predetermined Change Control' concept\"* and *\"A January 2025 guidance introduced a credibility assessment framework.\"*\n- Adjacent belief **a-0010** — FDA *addresses* **data-integrity** (\"top priority\"), strength 1.0, from `2026-09-15-0822-bill-morgano-ai-continuous-validation-life-sciences.md`.\n\n**Unsettled / awaiting review**\n- **d-0017** (draft): `fda-samd-guidance requires predetermined-change-control-plan` — the \"plan\" elaboration on a-0260 is unconfirmed.\n- **d-0053** (draft): FDA is-regulator-of **gxp**; **d-0054** (draft): FDA *requires* **validated-state**.\n- Other FDA drafts: d-0021 (audit-trails), d-0030 (explainability), d-0034 (human-in-the-loop), plus is-regulator-of drafts d-0019, d-0035, d-0046, d-0070.\n- **No conflicts** touch FDA; the three open conflicts (d-0011, d-0032, d-0040) are affiliations elsewhere.",
+   "usage": {
+    "prompt": 17797,
+    "completion": 1251,
+    "calls": 5
+   },
+   "tool_use": {
+    "kg_entity": 1,
+    "kg_retrieve": 1,
+    "kg_query": 2,
+    "rg": 1,
+    "cat": 2,
+    "kg_review": 1
+   },
+   "seconds": 25.1
+  }
+ }
+}
