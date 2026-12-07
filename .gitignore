@@ -8,3 +8,15 @@ site/public/
 node_modules/
 __pycache__/
 .pytest_cache/
+
+# local secrets — never commit
+.env
+.env.*
+!.env.example
+
+# experiment artifacts: large/regenerable
+experiment/kg/kg.db
+experiment/kg/ladybug/
+experiment/kg/__pycache__/
+experiment/__pycache__/
+experiment/results/extract.log
