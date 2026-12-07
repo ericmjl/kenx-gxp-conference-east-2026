@@ -1,0 +1,19 @@
+judging Q1 ...
+   ranking: ['B', 'D', 'C', 'A']  (baseline=2, grep=8, graph=7, hybrid=8)
+judging Q2 ...
+   ranking: ['A', 'C', 'D', 'B']  (hybrid=8, baseline=2, graph=8, grep=6)
+judging Q3 ...
+   ranking: ['C', 'A', 'D', 'B']  (graph=7, baseline=2, hybrid=8, grep=6)
+judging Q4 ...
+   ranking: ['C', 'D', 'B', 'A']  (grep=0, baseline=5, hybrid=8, graph=8)
+
+# Scoreboard — blind judge (GLM-5.4), 0–8 per question
+
+| question | category | baseline | grep | graph | hybrid | judge's ranking (arms) |
+|---|---|---|---|---|---|---|
+| Q1 | verbatim detail | 2 | 8 | 7 | 8 | grep > hybrid > graph > baseline |
+| Q2 | cross-transcript synthesis | 2 | 6 | 8 | 8 | hybrid > graph > grep > baseline |
+| Q3 | attribution under ambiguity | 2 | 6 | 7 | 8 | hybrid > graph > grep > baseline |
+| Q4 | epistemic status | 5 | 0 | 8 | 8 | hybrid > graph > baseline > grep |
+
+**Totals (max 32):** baseline 11 · grep 20 · graph 30 · hybrid 32
