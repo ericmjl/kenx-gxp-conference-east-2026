@@ -1,0 +1,33 @@
+{
+  "_note": "FROZEN before extraction. Authored against the transcripts' frontmatter and summaries; see PROTOCOL.md.",
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "verbatim detail",
+      "expected_edge": "grep",
+      "question": "In Bill Gargano's keynote, what specific numbers did he cite about a large pharma company's own LLM (spend, reported confidence, and validation-team impact)? Quote the passage.",
+      "ground_truth_source": "Transcripts/2026-09-15-0822-gargano-keynote"
+    },
+    {
+      "id": "Q2",
+      "category": "cross-transcript synthesis",
+      "expected_edge": "graph",
+      "question": "The theme of human oversight of AI recurs across many talks at this conference. Which speakers addressed it, and what distinct position did each take? Name at least four speakers with their affiliations.",
+      "ground_truth_source": "multiple transcripts (15 files mention human oversight)"
+    },
+    {
+      "id": "Q3",
+      "category": "attribution under ambiguity",
+      "expected_edge": "contest",
+      "question": "Which speaker argued that 'intended use' statements should be the corporate governance foundation for GxP AI, what is their affiliation, and what was the core of their argument?",
+      "ground_truth_source": "Transcripts/2026-09-15-1611-ben-obrien-intended-use-statements-gxp-ai-lecture"
+    },
+    {
+      "id": "Q4",
+      "category": "epistemic status",
+      "expected_edge": "graph-only",
+      "question": "What do we currently believe about the FDA's current focus area for AI in GxP, how strong is that belief, what is its source, and is anything about it still unsettled or awaiting review?",
+      "ground_truth_source": "depends on what extraction captured; judge scores discipline, not a fixed answer"
+    }
+  ]
+}
